@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CounterSO.ViewModels"
+             x:Class="CounterSO.Views.CounterPage"
+             Title="Counter">
+
+    <ContentPage.BindingContext>
+        <vm:CounterViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout VerticalOptions="Center"
+                         HorizontalOptions="Center"
+                         Spacing="25">
+
+        <Label Text="{Binding Value}"
+               FontSize="64"
+               HorizontalOptions="Center" />
+
+        <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+            <Button Text="-"
+                    FontSize="32"
+                    WidthRequest="80"
+                    Command="{Binding DecrementCommand}" />
+            <Button Text="+"
+                    FontSize="32"
+                    WidthRequest="80"
+                    Command="{Binding IncrementCommand}" />
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>
